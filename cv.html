@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albaraa Washah — CV / Resume</title>
+    <meta name="description" content="Curriculum Vitae of Albaraa Washah — Industrial Design Engineer, Co-Founder at FURA, Freelance Packaging & Label Designer.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1E1E'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%238B5E3C' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-weight='700' fill='%23FAF9F6'%3EAW%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #FAF9F6;
+            --sheet: #FFFFFF;
+            --ink: #1E1E1E;
+            --muted: #5C5B57;
+            --line: #E5E1D9;
+            --accent: #8B5E3C;
+            --accent-soft: #F6F1EC;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.5;
+            padding: 24px 16px 48px;
+            -webkit-font-smoothing: antialiased;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.65;
+        }
+
+        /* Floating Top Toolbar (Hidden in Print / PDF) */
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            background: var(--sheet);
+            color: var(--ink);
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .btn:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-primary {
+            background: var(--ink);
+            color: #FAF9F6;
+            border-color: var(--ink);
+        }
+        .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .lang-pill {
+            display: inline-flex;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 999px;
+            background: #EFECE6;
+            border: 1px solid var(--line);
+            direction: ltr;
+        }
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.2s ease;
+        }
+        .lang-btn.active {
+            background: #fff;
+            color: var(--ink);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* A4 Resume Sheet */
+        .sheet {
+            width: 100%;
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: var(--sheet);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 0 24px 55px -25px rgba(30, 30, 30, 0.16);
+            padding: 15mm 16mm;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Header */
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--ink);
+        }
+        .identity {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .monogram {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--ink);
+            color: #FAF9F6;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1.5px solid var(--accent);
+        }
+        .cv-name {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+        .cv-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 3px;
+        }
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 11.5px;
+            color: var(--muted);
+            text-align: end;
+            flex-shrink: 0;
+        }
+        .contact-grid a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-grid a:hover { color: var(--accent); }
+
+        /* Body Grid */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 22px;
+            flex: 1;
+        }
+        .col-main, .col-side {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+        .col-side {
+            border-inline-start: 1px solid var(--line);
+            padding-inline-start: 18px;
+        }
+
+        /* Section Styles */
+        .sec-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            padding-bottom: 5px;
+            margin-bottom: 9px;
+            border-bottom: 1px solid var(--line);
+        }
+        html[dir="rtl"] .sec-title {
+            font-size: 12.5px;
+            letter-spacing: 0;
+        }
+        .summary-text {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        /* Entries */
+        .entry {
+            margin-bottom: 12px;
+        }
+        .entry:last-child { margin-bottom: 0; }
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .entry-role {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .entry-meta {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .entry-org {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+        .entry-list {
+            margin-top: 5px;
+            padding-inline-start: 16px;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+        .entry-list li { margin-bottom: 3px; }
+        .entry-desc {
+            font-size: 11.3px;
+            color: var(--muted);
+            margin-top: 2px;
+            line-height: 1.5;
+        }
+
+        /* Chips / Tags */
+        .chip-group-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 8px 0 5px;
+        }
+        .chip-group-label:first-of-type { margin-top: 0; }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .chip {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+            background: var(--accent-soft);
+            color: var(--ink);
+            border: 1px solid #E9DFD4;
+        }
+
+        /* Languages List */
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--line);
+        }
+        .lang-item:last-child { border-bottom: none; }
+        .lang-item strong { color: var(--ink); }
+        .lang-item span { color: var(--muted); font-size: 11px; }
+
+        /* Certificates List */
+        .cert-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11.2px;
+            color: var(--ink);
+        }
+        .cert-list li {
+            position: relative;
+            padding-inline-start: 13px;
+            line-height: 1.4;
+        }
+        .cert-list li::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            inset-inline-start: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* Note box for editing */
+        .edit-hint {
+            max-width: 210mm;
+            margin: 14px auto 0;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        @media (max-width: 720px) {
+            .sheet { padding: 24px 18px; min-height: auto; }
+            .cv-header { flex-direction: column; }
+            .contact-grid { text-align: start; }
+            .cv-grid { grid-template-columns: 1fr; }
+            .col-side {
+                border-inline-start: none;
+                border-top: 1px solid var(--line);
+                padding-inline-start: 0;
+                padding-top: 16px;
+            }
+        }
+
+        /* Crisp A4 Print / PDF Output */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        @media print {
+            body {
+                background: #FFFFFF;
+                padding: 0;
+            }
+            .no-print { display: none !important; }
+            .sheet {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                margin: 0;
+                width: 210mm;
+                min-height: 297mm;
+                padding: 14mm 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Action Bar (Not printed) -->
+    <div class="toolbar no-print">
+        <div class="toolbar-group">
+            <a href="index.html" class="btn" id="backLink">← Portfolio</a>
+            <div class="lang-pill" role="group" aria-label="CV Language">
+                <button type="button" class="lang-btn" data-lang="ar">AR</button>
+                <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="tr">TR</button>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="window.print()" id="printBtn">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a2 2 0 002-2V8l-6-6H5a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+            <span id="printBtnText">Save / Print as PDF</span>
+        </button>
+    </div>
+
+    <!-- A4 CV Sheet -->
+    <article class="sheet">
+        <!-- Header -->
+        <header class="cv-header">
+            <div class="identity">
+                <div class="monogram" aria-hidden="true">AW</div>
+                <div>
+                    <h1 class="cv-name" data-t="name">Albaraa Washah</h1>
+                    <div class="cv-title" data-t="title">Industrial Design Engineer · Co-Founder at FURA</div>
+                </div>
+            </div>
+            <div class="contact-grid" dir="ltr">
+                <a href="mailto:albaraawashah@gmail.com">albaraawashah@gmail.com</a>
+                <a href="tel:+905358211483">+90 535 821 14 83</a>
+                <span data-t="location">Kayseri, Türkiye</span>
+                <a href="https://furadesigns.com" target="_blank" rel="noopener noreferrer">furadesigns.com</a>
+                <a href="https://www.linkedin.com/in/albaraa-washah-5527b920b/" target="_blank" rel="noopener noreferrer">linkedin.com/in/albaraa-washah</a>
+            </div>
+        </header>
+
+        <!-- Main Two-Column Content -->
+        <div class="cv-grid">
+            <!-- Left / Main Column -->
+            <div class="col-main">
+                <section>
+                    <h2 class="sec-title" data-t="sumTitle">Profile</h2>
+                    <p class="summary-text" data-t="sumText"></p>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="expTitle">Experience &amp; Leadership</h2>
+                    <div id="expList"></div>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="projTitle">Selected Projects</h2>
+                    <div id="projList"></div>
+                </section>
+            </div>
+
+            <!-- Right / Sidebar Column -->
+            <div class="col-side">
+                <section>
+                    <h2 class="sec-title" data-t="eduTitle">Education</h2>
+                    <div class="entry">
+                        <div class="entry-role" data-t="eduDeg"></div>
+                        <div class="entry-org" data-t="eduSchool"></div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="skillsTitle">Skills &amp; Tools</h2>
+                    <div class="chip-group-label" data-t="skCad">CAD &amp; 3D Engineering</div>
+                    <div class="chips">
+                        <span class="chip">SolidWorks</span>
+                        <span class="chip">Rhino 3D</span>
+                        <span class="chip">3ds Max</span>
+                        <span class="chip">V-Ray</span>
+                        <span class="chip">AutoCAD</span>
+                        <span class="chip">Siemens NX</span>
+                        <span class="chip">ANSYS</span>
+                    </div>
+
+                    <div class="chip-group-label" data-t="skDesign">Branding, Labels &amp; Web</div>
+                    <div class="chips">
+                        <span class="chip">Illustrator</span>
+                        <span class="chip">Photoshop</span>
+                        <span class="chip">Dreamweaver</span>
+                        <span class="chip">Canva</span>
+                        <span class="chip">CapCut</span>
+                    </div>
+
+                    <div class="chip-group-label" data-t="skSoft">Management &amp; Coordination</div>
+                    <div class="chips" id="softChips"></div>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="langTitle">Languages</h2>
+                    <div id="langList"></div>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="certTitle">Certificates</h2>
+                    <ul class="cert-list" id="certList"></ul>
+                </section>
+
+                <section>
+                    <h2 class="sec-title" data-t="focusTitle">Current Focus</h2>
+                    <p class="summary-text" data-t="focusText"></p>
+                </section>
+            </div>
+        </div>
+    </article>
+
+    <p class="edit-hint no-print" id="editHint">
+        Tip: Edit placeholder dates or language levels directly in cv.html, then click “Save / Print as PDF” → “Save as PDF”.
+    </p>
+
+    <script>
+        /* بيانات السيرة الذاتية — محدّثة ومكتملة باللغات الثلاث */
+        const CV = {
+            en: {
+                dir: 'ltr',
+                pageTitle: 'Albaraa Washah — CV / Resume',
+                back: '← Back to Portfolio',
+                print: 'Save / Print as PDF',
+                hint: 'Tip: Select “Save as PDF” in the print dialog with A4 paper size and margins set to None.',
+                name: 'Albaraa Washah',
+                title: 'Industrial Design Engineer · Co-Founder at FURA',
+                location: 'Kayseri, Türkiye',
+                sumTitle: 'Profile',
+                sumText: 'Industrial Design Engineer and Co-Founder of FURA Furniture Design Studio (established 2025 with 3 partners). Bridging aesthetic sensibility with manufacturable engineering across furniture collections, freelance commercial label design (glass, plastic, and tin containers), and SolidWorks mechanical modeling for production lines. Experienced in administrative oversight, team coordination, and community volunteering.',
+                expTitle: 'Experience & Volunteering',
+                exp: [
+                    {
+                        role: 'Co-Founder & Furniture Designer',
+                        meta: '2025 – Present',
+                        org: 'FURA Design Studio — furadesigns.com',
+                        bullets: [
+                            'Co-founded the studio with 3 colleagues, specializing in furniture design and product development.',
+                            'Develop cohesive furniture collections from concept sketch and Rhino 3D modeling to V-Ray visualization and manufacture readiness.'
+                        ]
+                    },
+                    {
+                        role: 'Freelance Label & Packaging Designer',
+                        meta: '2026 – Present',
+                        org: 'Commercial Food & Oil Brands',
+                        bullets: [
+                            'Design print-ready labels and visual systems for glass bottles, PET plastic containers, and 10–18 L tin cans.',
+                            'Delivered 7 oil packaging label lines (Al-Aghsan, Mr. Olive, Olive Branch, Olive Highland, Classic Sunflower, Classic Corn, and Olmaz) with nutrition tables, hierarchy, and multi-size scaling.'
+                        ]
+                    },
+                    {
+                        role: 'Administrative Board Member',
+                        meta: '2024 – 2026 (2 yrs)',
+                        org: 'General Union of Syrian Students — Kayseri Branch',
+                        bullets: [
+                            'Oversaw all administrative and organizational tasks, coordinating teams, events, and student operations.'
+                        ]
+                    },
+                    {
+                        role: 'Volunteer & Organizer',
+                        meta: '2023 – 2025 (2 yrs)',
+                        org: 'KUDER Association',
+                        bullets: [
+                            'Supported community initiatives, event planning, and cross-team volunteer coordination.'
+                        ]
+                    },
+                    {
+                        role: 'Volunteer',
+                        meta: '2022 – 2023 (1 yr)',
+                        org: 'Youth & Sports Center',
+                        bullets: [
+                            'Contributed to team-based youth activities, logistics, and on-site organization.'
+                        ]
+                    }
+                ],
+                projTitle: 'Selected Projects',
+                projects: [
+                    { name: 'Damascene Mosaic Collection', meta: '2025 · Rhino, V-Ray, PS', desc: '5-piece living room furniture set (sofa, TV unit, coffee table, side tables, bookshelf).' },
+                    { name: 'Forage Chopper Machine', meta: '2024 · SolidWorks', desc: 'Belt-driven electric chopper assembly: hopper, cutting rotor, screw conveyor, and centrifugal blower.' },
+                    { name: 'Commercial Slush Machine', meta: '2024 · SolidWorks', desc: 'Single-bowl freezing and helical mixing machine designed for counter efficiency and clean service.' },
+                    { name: 'Brand Identities & Oil Labels', meta: '2026 · Illustrator, PS', desc: 'Identities for Washah Trading, FURA, and Zaytoonat Tabuk, plus 7 commercial oil label systems.' }
+                ],
+                eduTitle: 'Education',
+                eduDeg: 'B.Sc. in Industrial Design Engineering',
+                eduSchool: 'Erciyes University — Kayseri, Türkiye',
+                skillsTitle: 'Skills & Tools',
+                skCad: 'CAD & 3D Engineering',
+                skDesign: 'Branding, Labels & Web',
+                skSoft: 'Management & Coordination',
+                soft: ['Team Leadership', 'Staff Organization', 'Planning & Coordination', 'Volunteering'],
+                langTitle: 'Languages',
+                langs: [
+                    ['Arabic', 'Native'],
+                    ['Turkish', 'C2'],
+                    ['English', 'A2']
+                ],
+                certTitle: 'Certificates',
+                certs: [
+                    'First Aid Certificate',
+                    'Search & Rescue Certificate',
+                    'Team Volunteering Certificate',
+                    'Microsoft Office Certificate'
+                ],
+                focusTitle: 'Current Focus',
+                focusText: 'Advancing mechanical design and assembly engineering for industrial production lines using SolidWorks, alongside print-ready packaging systems.'
+            },
+            ar: {
+                dir: 'rtl',
+                pageTitle: 'البراء وشاح — السيرة الذاتية',
+                back: 'العودة إلى الموقع →',
+                print: 'حفظ / طباعة بصيغة PDF',
+                hint: 'ملاحظة: اختر «حفظ كملف PDF» من نافذة الطباعة بحجم ورقة A4 وبلا هوامش.',
+                name: 'البراء وشاح',
+                title: 'مهندس تصميم صناعي · شريك مؤسس في FURA',
+                location: 'قيصري، تركيا',
+                sumTitle: 'نبذة مهنية',
+                sumText: 'مهندس تصميم صناعي وشريك مؤسس في مكتب FURA لتصميم الأثاث وتطوير المنتجات (تأسس 2025 بمشاركة 3 زملاء). أجمع بين التصميم الجمالي والجاهزية التصنيعية عبر مجموعات الأثاث، وتصميم الإتيكيت والعبوات التجارية (زجاج، بلاستيك، تنك)، والنمذجة الميكانيكية لخطوط الإنتاج على SolidWorks. لدي خبرة فعلية في الإشراف الإداري، التنظيم، التنسيق، والعمل التطوعي.',
+                expTitle: 'الخبرة والعمل التطوعي',
+                exp: [
+                    {
+                        role: 'شريك مؤسس ومصمم أثاث',
+                        meta: '2025 – حتى الآن',
+                        org: 'استوديو FURA للتصميم — furadesigns.com',
+                        bullets: [
+                            'تأسيس المكتب مع 3 زملاء والتخصص في تصميم الأثاث وتطوير المنتجات.',
+                            'تطوير مجموعات أثاث متكاملة من السكتش والنمذجة في Rhino 3D حتى الرندر بـ V-Ray والتجهيز للتصنيع.'
+                        ]
+                    },
+                    {
+                        role: 'مصمم إتيكيت وتغليف مستقل (Freelancer)',
+                        meta: '2026 – حتى الآن',
+                        org: 'علامات تجارية في قطاع الزيوت والأغذية',
+                        bullets: [
+                            'تصميم ملصقات جاهزة للطباعة للعبوات الزجاجية والبلاستيكية والتنك بأحجام متعددة (من 175 مل حتى 18 لتر).',
+                            'تنفيذ 7 أنظمة إتيكيت (الأغصان، مستر أوليف، غصن الزيتون، أوليف هاي لاند، كلاسيك دوار الشمس، كلاسيك ذرة، أولماز) وفق معايير المعلومات الغذائية.'
+                        ]
+                    },
+                    {
+                        role: 'عضو إداري — إشراف وتنسيق عام',
+                        meta: '2024 – 2026 (سنتان)',
+                        org: 'الاتحاد العام لطلبة سوريا — فرع قيصري',
+                        bullets: [
+                            'الإشراف على كافة المهام الإدارية والتنظيمية وتنسيق عمل الفرق والأنشطة الطلابية.'
+                        ]
+                    },
+                    {
+                        role: 'متطوع ومنظّم',
+                        meta: '2023 – 2025 (سنتان)',
+                        org: 'جمعية KUDER',
+                        bullets: [
+                            'المشاركة في المبادرات المجتمعية، وتنظيم الفعاليات، وتنسيق فرق المتطوعين.'
+                        ]
+                    },
+                    {
+                        role: 'متطوع',
+                        meta: '2022 – 2023 (سنة واحدة)',
+                        org: 'مركز الشباب والرياضة',
+                        bullets: [
+                            'المساهمة في تنظيم الأنشطة الشبابية والعمل ضمن الفرق الميدانية.'
+                        ]
+                    }
+                ],
+                projTitle: 'أبرز المشاريع',
+                projects: [
+                    { name: 'مجموعة الموزاييك الدمشقي', meta: '2025 · Rhino, V-Ray, PS', desc: 'مجموعة أثاث متكاملة من 5 قطع: كنب، طاولة تلفاز، طاولة وسط، طربيزات جانبية، ومكتبة.' },
+                    { name: 'آلة فرم الأعلاف', meta: '2024 · SolidWorks', desc: 'تجميع ميكانيكي يعمل بالسيور: قمع تغذية، دوّار تقطيع، بريمة ناقلة، ومروحة طاردة.' },
+                    { name: 'ماكينة السلاش التجارية', meta: '2024 · SolidWorks', desc: 'تصميم صناعي وميكانيكي لماكينة تبريد وخلط حلزوني بحوض شفاف للاستخدام التجاري.' },
+                    { name: 'الهويات البصرية وتصميم الإتيكيت', meta: '2026 · Illustrator, PS', desc: 'هويات لـ وشاح للتجارة، FURA، وزيتونة تبوك، إضافةً إلى 7 أنظمة إتيكيت للزيوت.' }
+                ],
+                eduTitle: 'التعليم',
+                eduDeg: 'بكالوريوس هندسة التصميم الصناعي',
+                eduSchool: 'جامعة إرجييس — قيصري، تركيا',
+                skillsTitle: 'المهارات والأدوات',
+                skCad: 'التصميم الهندسي والنمذجة 3D',
+                skDesign: 'الهوية البصرية والإتيكيت والويب',
+                skSoft: 'الإدارة والتنسيق',
+                soft: ['إدارة الفرق', 'تنظيم الكوادر', 'التخطيط والتنسيق', 'العمل التطوعي'],
+                langTitle: 'اللغات',
+                langs: [
+                    ['العربية', 'اللغة الأم'],
+                    ['التركية', 'C2'],
+                    ['الإنجليزية', 'A2']
+                ],
+                certTitle: 'الشهادات',
+                certs: [
+                    'شهادة الإسعافات الأولية',
+                    'شهادة البحث والإنقاذ',
+                    'شهادة التطوع في الفرق',
+                    'شهادة في برامج Microsoft Office'
+                ],
+                focusTitle: 'التوجه الحالي',
+                focusText: 'تطوير المهارات الهندسية في التصميم الميكانيكي لخطوط الإنتاج الصناعية باستخدام برنامج SolidWorks إلى جانب تصميم أنظمة التغليف التجارية.'
+            },
+            tr: {
+                dir: 'ltr',
+                pageTitle: 'Albaraa Washah — Özgeçmiş (CV)',
+                back: '← Portfolyoya Dön',
+                print: 'PDF Olarak Kaydet / Yazdır',
+                hint: 'İpucu: Yazdırma penceresinde A4 boyutunu, kenar boşluklarını “Yok” seçerek “PDF olarak kaydet” deyin.',
+                name: 'Albaraa Washah',
+                title: 'Endüstriyel Tasarım Mühendisi · FURA Kurucu Ortağı',
+                location: 'Kayseri, Türkiye',
+                sumTitle: 'Hakkında',
+                sumText: 'Endüstriyel Tasarım Mühendisi ve FURA Mobilya Tasarım Ofisi kurucu ortağı (2025 yılında 3 arkadaşla birlikte kuruldu). Mobilya koleksiyonları, serbest (freelance) ticari etiket tasarımı (cam, plastik ve teneke ambalaj) ve üretim hatlarına yönelik SolidWorks mekanik modelleme alanlarında estetik ile üretilebilir mühendisliği birleştiriyor. İdari yönetim, organizasyon ve gönüllülük deneyimine sahip.',
+                expTitle: 'Deneyim ve Gönüllülük',
+                exp: [
+                    {
+                        role: 'Kurucu Ortak & Mobilya Tasarımcısı',
+                        meta: '2025 – Günümüz',
+                        org: 'FURA Tasarım Ofisi — furadesigns.com',
+                        bullets: [
+                            '3 çalışma arkadaşıyla birlikte mobilya tasarımı ve ürün geliştirme odaklı ofisin kurucu ortaklığı.',
+                            'Eskiz ve Rhino 3B modellemeden V-Ray görselleştirmeye ve üretime hazır dosyalara kadar bütünleşik koleksiyon geliştirme.'
+                        ]
+                    },
+                    {
+                        role: 'Serbest Etiket ve Ambalaj Tasarımcısı',
+                        meta: '2026 – Günümüz',
+                        org: 'Gıda ve Yağ Sektörü Markaları',
+                        bullets: [
+                            'Cam şişe, PET plastik ve 10–18 L teneke ambalajlar için baskıya hazır etiket sistemleri tasarımı.',
+                            'Besin tablosu, hiyerarşi ve çoklu ebat uyumuyla 7 ticari yağ etiketi serisi (Al-Aghsan, Mr. Olive, Olive Branch, Olive Highland, Classic Ayçiçek, Classic Mısır ve Olmaz).'
+                        ]
+                    },
+                    {
+                        role: 'Yönetim Kurulu Üyesi',
+                        meta: '2024 – 2026 (2 yıl)',
+                        org: 'Suriye Öğrenciler Genel Birliği — Kayseri Şubesi',
+                        bullets: [
+                            'Tüm idari ve organizasyonel görevlerin gözetimi, ekip koordinasyonu ve öğrenci faaliyetlerinin yönetimi.'
+                        ]
+                    },
+                    {
+                        role: 'Gönüllü ve Organizatör',
+                        meta: '2023 – 2025 (2 yıl)',
+                        org: 'KUDER Derneği',
+                        bullets: [
+                            'Topluluk projeleri, etkinlik planlama ve gönüllü ekiplerinin koordinasyonuna katkı.'
+                        ]
+                    },
+                    {
+                        role: 'Gönüllü',
+                        meta: '2022 – 2023 (1 yıl)',
+                        org: 'Gençlik ve Spor Merkezi',
+                        bullets: [
+                            'Gençlik etkinlikleri ve saha içi takım çalışmalarının organizasyonuna destek.'
+                        ]
+                    }
+                ],
+                projTitle: 'Seçili Projeler',
+                projects: [
+                    { name: 'Şam Mozaiği Koleksiyonu', meta: '2025 · Rhino, V-Ray, PS', desc: '5 parçalı oturma odası mobilya serisi (koltuk, TV ünitesi, orta sehpa, yan sehpalar, kitaplık).' },
+                    { name: 'Yem Parçalama Makinesi', meta: '2024 · SolidWorks', desc: 'Kayış tahrikli elektrikli makine montajı: besleme haznesi, kesici rotor, helezon ve santrifüj fan.' },
+                    { name: 'Ticari Slush Makinesi', meta: '2024 · SolidWorks', desc: 'Tek hazneli soğutma ve helezon karıştırma sistemine sahip ticari buzlu içecek makinesi.' },
+                    { name: 'Marka Kimliği ve Etiket Tasarımı', meta: '2026 · Illustrator, PS', desc: 'Washah Trading, FURA ve Zeytoonat Tabuk kimlikleri ile 7 ticari yağ etiketi sistemi.' }
+                ],
+                eduTitle: 'Eğitim',
+                eduDeg: 'Endüstriyel Tasarım Mühendisliği (Lisans)',
+                eduSchool: 'Erciyes Üniversitesi — Kayseri, Türkiye',
+                skillsTitle: 'Yetenekler ve Araçlar',
+                skCad: 'CAD ve 3B Mühendislik',
+                skDesign: 'Marka, Etiket ve Web',
+                skSoft: 'Yönetim ve Koordinasyon',
+                soft: ['Ekip Yönetimi', 'Kadro Organizasyonu', 'Planlama ve Koordinasyon', 'Gönüllülük'],
+                langTitle: 'Diller',
+                langs: [
+                    ['Arapça', 'Ana Dil'],
+                    ['Türkçe', 'C2'],
+                    ['İngilizce', 'A2']
+                ],
+                certTitle: 'Sertifikalar',
+                certs: [
+                    'İlk Yardım Sertifikası',
+                    'Arama ve Kurtarma Sertifikası',
+                    'Takım Gönüllülüğü Sertifikası',
+                    'Microsoft Office Sertifikası'
+                ],
+                focusTitle: 'Güncel Odak',
+                focusText: 'Baskıya hazır ambalaj sistemlerinin yanı sıra SolidWorks ile endüstriyel üretim hatlarına yönelik mekanik tasarım alanında uzmanlaşma.'
+            }
+        };
+
+        function setCvLang(lang) {
+            const d = CV[lang] || CV.en;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = d.dir;
+            document.title = d.pageTitle;
+            document.getElementById('backLink').textContent = d.back;
+            document.getElementById('printBtnText').textContent = d.print;
+            document.getElementById('editHint').textContent = d.hint;
+
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.lang === lang);
+            });
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const k = el.getAttribute('data-t');
+                if (d[k]) el.textContent = d[k];
+            });
+
+            document.getElementById('expList').innerHTML = d.exp.map(item => `
+                <div class="entry">
+                    <div class="entry-head">
+                        <div class="entry-role">${item.role}</div>
+                        <div class="entry-meta">${item.meta}</div>
+                    </div>
+                    <div class="entry-org">${item.org}</div>
+                    <ul class="entry-list">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                </div>
+            `).join('');
+
+            document.getElementById('projList').innerHTML = d.projects.map(p => `
+                <div class="entry">
+                    <div class="entry-head">
+                        <div class="entry-role">${p.name}</div>
+                        <div class="entry-meta">${p.meta}</div>
+                    </div>
+                    <div class="entry-desc">${p.desc}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('softChips').innerHTML = d.soft.map(s => `<span class="chip">${s}</span>`).join('');
+            document.getElementById('langList').innerHTML = d.langs.map(([n, l]) => `
+                <div class="lang-item"><strong>${n}</strong><span>${l}</span></div>
+            `).join('');
+            document.getElementById('certList').innerHTML = d.certs.map(c => `<li>${c}</li>`).join('');
+
+            try { localStorage.setItem('aw_lang', lang); } catch (e) {}
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCvLang(btn.dataset.lang));
+        });
+
+        let saved = 'en';
+        try {
+            const p = new URLSearchParams(window.location.search).get('lang');
+            const s = localStorage.getItem('aw_lang');
+            if (p && CV[p]) saved = p;
+            else if (s && CV[s]) saved = s;
+        } catch (e) {}
+        setCvLang(saved);
+    </script>
+</body>
+</html>
